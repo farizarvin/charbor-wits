@@ -18,6 +18,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/telegram/set-webhook', [\App\Http\Controllers\TelegramController::class, 'setWebhook'])->name('telegram.set-webhook');
     Route::post('/telegram/generate-webchat-token', [\App\Http\Controllers\TelegramController::class, 'generateWebchatToken'])->name('telegram.generate-webchat-token');
 
+    // WhatsApp Connection
+    Route::get('/whatsapp', [\App\Http\Controllers\WhatsAppConnectionController::class, 'index'])->name('whatsapp.index');
+    Route::get('/whatsapp/status', [\App\Http\Controllers\WhatsAppConnectionController::class, 'status'])->name('whatsapp.status');
+    Route::post('/whatsapp/connect', [\App\Http\Controllers\WhatsAppConnectionController::class, 'connect'])->name('whatsapp.connect');
+    Route::post('/whatsapp/disconnect', [\App\Http\Controllers\WhatsAppConnectionController::class, 'disconnect'])->name('whatsapp.disconnect');
+
     // Inbox
     Route::get('/inbox', [\App\Http\Controllers\InboxController::class, 'index'])->name('inbox.index');
     Route::get('/inbox/poll', [\App\Http\Controllers\InboxController::class, 'poll'])->name('inbox.poll');

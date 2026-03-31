@@ -71,6 +71,13 @@ class InboxController extends Controller
             if (!$success) {
                 return response()->json(['error' => 'Gagal mengirim pesan ke Telegram.'], 500);
             }
+        } elseif ($conversation->platform === 'whatsapp') {
+            $svc     = app(\App\Services\WhatsAppService::class);
+            $success = $svc->sendMessage($conversation->chat_id, $request->body);
+
+            if (!$success) {
+                return response()->json(['error' => 'Gagal mengirim pesan ke WhatsApp.'], 500);
+            }
         }
         // Jika webchat, tidak perlu call service API ekstrenal, DB local sufficient.
 
